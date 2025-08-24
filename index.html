@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>بطولة بومرداس الذهبية</title>
+  <style>
+    body {
+      background: linear-gradient(to right, #001f3f, #0074D9);
+      font-family: "Tajawal", sans-serif;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+    .header {
+      margin-bottom: 20px;
+    }
+    .main-title {
+      font-size: 48px;
+      margin: 0;
+      text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 20px #00f, 0 0 30px #00f;
+      animation: glow 2s infinite alternate;
+    }
+    @keyframes glow {
+      from { text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 20px #00f, 0 0 30px #00f; }
+      to   { text-shadow: 0 0 10px #ff0, 0 0 20px #ff0, 0 0 30px #f00, 0 0 40px #f00; }
+    }
+    .subtitle {
+      font-size: 48px;
+      margin: 5px 0;
+      text-shadow: 1px 1px 5px black;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+    }
+    .center-info {
+      font-size: 20px;
+      margin: 5px 0;
+      font-weight: bold;
+    }
+    table {
+      width: 95%;
+      margin: auto;
+      border-collapse: collapse;
+      background: rgba(0,0,0,0.6);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 10px;
+      border-bottom: 1px solid #444;
+      font-size: 14px;
+    }
+    th {
+      background: #111;
+    }
+    tr:nth-child(1) { background: gold; color: black; font-weight: bold; }
+    tr:nth-child(2) { background: silver; color: black; font-weight: bold; }
+    tr:nth-child(3) { background: #cd7f32; color: black; font-weight: bold; }
+    .congrats {
+      margin-top: 20px;
+      font-size: 20px;
+      color: #ffdd00;
+      text-shadow: 1px 1px 5px black;
+    }
+    img.logo {
+      vertical-align: middle;
+      width: 100px;
+      height: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1 class="main-title">🏆 بطولة بومرداس الذهبية 🏆</h1>
+    <div class="subtitle">
+      <img src="https://i.pinimg.com/originals/5c/5d/45/5c5d45817fda517bb58118e18f5bd307.png" alt="Logo" class="logo">
+      <img src="https://i.pinimg.com/originals/5c/5d/45/5c5d45817fda517bb58118e18f5bd307.png" alt="Logo" class="logo">
+    </div>
+    <div class="center-info">
+      بطولة 25 | الراعي الرسمي: جواد
+    </div>
+  </div>
+
+  <table id="scoreTable">
+    <thead>
+      <tr>
+        <th>الترتيب</th>
+        <th>الاسم</th>
+        <th>القتلات</th>
+        <th>الفوز</th>
+        <th>النقاط</th>
+        <th>الجائزة</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <div class="congrats">
+    مبروك للفائزين 🎉 | العاقبة لبطولات أخرى 🏆
+  </div>
+
+  <script>
+    const players = [
+      {name: "oussama35", kills: 14, wins: 5},
+      {name: "أحمد", kills: 9, wins: 3},
+      {name: "Redouane", kills: 8, wins: 2},
+      {name: "BILAL_DZ", kills: 7, wins: 2},
+      {name: "كريم", kills: 7, wins: 2},
+      {name: "YacineX", kills: 6, wins: 2},
+      {name: "عبد الرحمن", kills: 6, wins: 1},
+      {name: "SofianePro", kills: 5, wins: 2},
+      {name: "ZakiFire", kills: 5, wins: 1},
+      {name: "Anis213", kills: 4, wins: 2},
+      {name: "عبد القادر", kills: 4, wins: 1},
+      {name: "LotfiDZ", kills: 4, wins: 1},
+      {name: "Riad_Kill", kills: 3, wins: 1},
+      {name: "سفيان", kills: 3, wins: 1},
+      {name: "DZ_Ghost", kills: 3, wins: 0},
+      {name: "Nabiloo", kills: 2, wins: 2},
+      {name: "طارق", kills: 2, wins: 1},
+      {name: "Hakim_213", kills: 2, wins: 1},
+      {name: "مراد", kills: 2, wins: 0},
+      {name: "AmineX", kills: 2, wins: 0},
+      {name: "نور الدين", kills: 2, wins: 0},
+      {name: "FaridOne", kills: 1, wins: 1},
+      {name: "إلياس", kills: 1, wins: 1},
+      {name: "FouadDZ", kills: 1, wins: 0},
+      {name: "ToufikPro", kills: 1, wins: 0},
+      {name: "صابر", kills: 1, wins: 0},
+      {name: "IsmailX", kills: 1, wins: 0},
+      {name: "ChawkiFire", kills: 1, wins: 0},
+      {name: "فوزي", kills: 1, wins: 0},
+      {name: "Samir_16", kills: 1, wins: 0},
+      {name: "رشيد", kills: 1, wins: 0},
+      {name: "DZ_Warrior", kills: 0, wins: 0},
+      {name: "عبد الحكيم", kills: 0, wins: 0},
+      {name: "IlyesPro", kills: 0, wins: 0},
+      {name: "جمال", kills: 0, wins: 0},
+      {name: "YounesX", kills: 0, wins: 0},
+      {name: "حسين", kills: 0, wins: 0},
+      {name: "DZ_Rider", kills: 0, wins: 0},
+      {name: "عادل", kills: 0, wins: 0},
+      {name: "WalidPro", kills: 0, wins: 0},
+      {name: "عبد الله", kills: 0, wins: 0},
+      {name: "AmineDZ", kills: 0, wins: 0},
+      {name: "مصطفى", kills: 0, wins: 0},
+      {name: "Rayane213", kills: 0, wins: 0},
+      {name: "عبد الغني", kills: 0, wins: 0},
+      {name: "MalikX", kills: 0, wins: 0},
+      {name: "عبد العزيز", kills: 0, wins: 0},
+      {name: "AyoubPro", kills: 0, wins: 0},
+      {name: "شاكر", kills: 0, wins: 0},
+      {name: "DZ_Sniper", kills: 0, wins: 0}
+    ];
+
+    // حساب النقاط
+    players.forEach(p => p.points = p.kills + p.wins);
+
+    // الترتيب تنازلي
+    players.sort((a,b) => b.points - a.points);
+
+    // تحديد الجوائز حسب الترتيب
+    function getPrize(rank){
+      if(rank === 1) return "100$ 🥇";
+      if(rank === 2) return "50$ 🥈";
+      if(rank === 3) return "35$ 🥉";
+      if(rank === 4) return "20$";
+      if(rank >=5 && rank <=10) return "12$";
+      return "-";
+    }
+
+    // إنشاء الجدول
+    const tbody = document.querySelector("#scoreTable tbody");
+    players.forEach((p,i) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${i+1}</td>
+        <td>${p.name}</td>
+        <td>${p.kills}</td>
+        <td>${p.wins}</td>
+        <td>${p.points}</td>
+        <td>${getPrize(i+1)}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+  </script>
+</body>
+</html>
